@@ -1,3 +1,7 @@
+## 0.6.1
+
+- Version bump; 0.6.0 was already published.
+
 ## 0.6.0
 
 **The rest of Iran's plates.** The package shipped two: the private car and the
