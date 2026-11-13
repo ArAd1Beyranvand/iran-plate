@@ -119,10 +119,12 @@ abstract final class IranThemes {
   static PlateTheme forUsage(IranUsage usage) => switch (usage) {
     IranUsage.private ||
     IranUsage.disabled ||
-    IranUsage.temporary => blackOnWhite,
+    IranUsage.temporary ||
+    IranUsage.freeZoneTransit => blackOnWhite,
     IranUsage.taxi ||
     IranUsage.publicTransport ||
-    IranUsage.agricultural => blackOnYellow,
+    IranUsage.agricultural ||
+    IranUsage.electricBus => blackOnYellow,
     IranUsage.government || IranUsage.protocol => whiteOnRed,
     IranUsage.police || IranUsage.irgc => whiteOnGreen,
     IranUsage.army => blackOnTan,

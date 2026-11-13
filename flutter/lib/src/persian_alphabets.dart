@@ -26,6 +26,10 @@ abstract final class IranUsageAlphabets {
     IranUsage.temporary => PersianAlphabets.temporaryLetter,
     IranUsage.political => PersianAlphabets.politicalLetter,
     IranUsage.service => PersianAlphabets.serviceLetter,
-    IranUsage.protocol || IranUsage.historic || IranUsage.motorcycle => null,
+    IranUsage.protocol ||
+    IranUsage.historic ||
+    IranUsage.motorcycle ||
+    IranUsage.freeZoneTransit ||
+    IranUsage.electricBus => null,
   };
 }

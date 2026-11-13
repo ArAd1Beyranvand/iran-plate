@@ -7,10 +7,10 @@ import 'iran_themes.dart';
 import 'iran_usage.dart';
 import 'persian_alphabets.dart';
 
-/// Iranian plate designs. The fourteen civil, military and diplomatic classes
-/// are one spec, [civil]: the series letter picks the livery ([IranThemes.civil])
-/// and the wording ([_squareCaption], the TAXI label). [protocol], [historic],
-/// [motorcycle] are written in full.
+/// Iranian plate designs. The civil, military and diplomatic classes are one
+/// spec, [civil]: the series letter picks the livery ([IranThemes.civil])
+/// and the wording ([_squareCaption], the TAXI label); `گ` turns it into
+/// [temporary]. The other blanks are written in full.
 abstract final class IranPlates {
   /// The province square's caption: the class's own for the diplomatic
   /// letters, else the region the code and letter locate, else "ایران".
@@ -28,6 +28,37 @@ abstract final class IranPlates {
   // 55-unit pitch (province: 38) instead of the font's own advance.
   static const double _civilSpacing = 22, _provinceSpacing = 16;
 
+  static PlateSpec? _civilOrTemporary(String Function(String key) group) =>
+      group('letter') == 'گ' ? temporary : civil;
+
+  /// The district, letter and serial every full-size civil plate shares.
+  static const List<PlateSlot> _civilSerial = [
+    PlateSlot(
+      alphabet: PersianAlphabets.digits,
+      box: PlateBox(65, 17, 102, 76),
+      length: 2,
+      spacing: _civilSpacing,
+    ),
+    PlateSlot(
+      alphabet: PersianAlphabets.civilLetters,
+      box: PlateBox(172, 17, 61, 76),
+    ),
+    PlateSlot(
+      alphabet: PersianAlphabets.digits,
+      box: PlateBox(238, 17, 157, 76),
+      length: 3,
+      spacing: _civilSpacing,
+    ),
+  ];
+
+  // The panel strip, the serial, then the province square behind a divider
+  // at x 404..409 from frame to frame.
+  static const PlateSection _civilBackground = PlateSection.columns([
+    PlatePart(PlateSection.fill(PlateFill.panel), end: 56.4),
+    PlatePart(PlateSection.plain, end: 406.5, divider: 5),
+    PlatePart(PlateSection.plain),
+  ]);
+
   /// Every civil, military and diplomatic plate: digit pair, letter, serial
   /// triple, province pair on a 520x110 blank.
   static final PlateSpec civil = PlateSpec(
@@ -39,22 +70,7 @@ abstract final class IranPlates {
     textDirection: TextDirection.rtl,
     resolveTheme: IranThemes.civil,
     slots: const [
-      PlateSlot(
-        alphabet: PersianAlphabets.digits,
-        box: PlateBox(65, 17, 102, 76),
-        length: 2,
-        spacing: _civilSpacing,
-      ),
-      PlateSlot(
-        alphabet: PersianAlphabets.civilLetters,
-        box: PlateBox(172, 17, 61, 76),
-      ),
-      PlateSlot(
-        alphabet: PersianAlphabets.digits,
-        box: PlateBox(238, 17, 157, 76),
-        length: 3,
-        spacing: _civilSpacing,
-      ),
+      ..._civilSerial,
       PlateSlot(
         alphabet: PersianAlphabets.digits,
         box: PlateBox(428, 40, 70, 52),
@@ -62,13 +78,7 @@ abstract final class IranPlates {
         spacing: _provinceSpacing,
       ),
     ],
-    // The panel strip, the serial, then the province square behind a divider
-    // at x 404..409 from frame to frame.
-    background: const PlateSection.columns([
-      PlatePart(PlateSection.fill(PlateFill.panel), end: 56.4),
-      PlatePart(PlateSection.plain, end: 406.5, divider: 5),
-      PlatePart(PlateSection.plain),
-    ]),
+    background: _civilBackground,
     labels: const [
       PlateLabel(
         text: 'ایران',
@@ -89,6 +99,63 @@ abstract final class IranPlates {
       PlateTextGroup([1], key: 'letter'),
       PlateTextGroup([2], key: 'serial'),
       PlateTextGroup([3], prefix: 'IR ', key: 'province'),
+    ],
+    resolveSpec: _civilOrTemporary,
+  );
+
+  /// Temporary passage (گذر موقت): [civil] with `گ` for its letter, the
+  /// province square squeezed over the plate's expiry date, year over month.
+  /// Typing `گ` on [civil] turns the plate into this one; any other letter
+  /// turns it back.
+  static final PlateSpec temporary = PlateSpec(
+    id: 'ir.temporary',
+    country: IranCountry.iran,
+    canvasWidth: 520,
+    canvasHeight: 110,
+    panel: const PlatePanel(box: PlateBox(0, 0, 56.4, 110)),
+    textDirection: TextDirection.rtl,
+    resolveTheme: IranThemes.civil,
+    resolveSpec: _civilOrTemporary,
+    slots: const [
+      ..._civilSerial,
+      PlateSlot(
+        alphabet: PersianAlphabets.digits,
+        box: PlateBox(441, 27, 44, 34),
+        length: 2,
+        spacing: 10,
+      ),
+      PlateSlot(
+        alphabet: PersianAlphabets.digits,
+        box: PlateBox(421, 71, 40, 32),
+        length: 2,
+        spacing: 8,
+      ),
+      PlateSlot(
+        alphabet: PersianAlphabets.digits,
+        box: PlateBox(473, 71, 34, 32),
+        length: 2,
+        minLength: 1,
+        spacing: 8,
+      ),
+    ],
+    background: _civilBackground,
+    rules: const [PlateRule(box: PlateBox(418, 64, 88, 2.5))],
+    labels: const [
+      PlateLabel(
+        text: 'ایران',
+        box: PlateBox(412, 5, 103, 20),
+        glyphHeight: 20,
+        resolve: _squareCaption,
+      ),
+      PlateLabel(text: '/', box: PlateBox(461, 71, 12, 32), glyphHeight: 32),
+    ],
+    textGroups: const [
+      PlateTextGroup([0], key: 'district'),
+      PlateTextGroup([1], key: 'letter'),
+      PlateTextGroup([2], key: 'serial'),
+      PlateTextGroup([3], prefix: 'IR ', key: 'province'),
+      PlateTextGroup([4], key: 'year'),
+      PlateTextGroup([5], prefix: '/', key: 'month'),
     ],
   );
 
@@ -243,8 +310,83 @@ abstract final class IranPlates {
     ],
   );
 
+  /// Temporary passage within a free zone (گذر موقت مناطق آزاد): the small
+  /// blank, a one-digit zone over a two-digit year on the left, the wording
+  /// over a four-digit serial on the right.
+  static final PlateSpec freeZoneTransit = PlateSpec(
+    id: 'ir.freeZoneTransit',
+    country: IranCountry.iran,
+    canvasWidth: 260,
+    canvasHeight: 130,
+    background: const PlateSection.columns([
+      PlatePart(
+        PlateSection.rows([
+          PlatePart(PlateSection.plain, end: 65, divider: 3),
+          PlatePart(PlateSection.plain),
+        ]),
+        end: 62,
+        divider: 3,
+      ),
+      PlatePart(PlateSection.plain),
+    ]),
+    textDirection: TextDirection.rtl,
+    slots: const [
+      PlateSlot(
+        alphabet: PersianAlphabets.digits,
+        box: PlateBox(16, 12, 30, 44),
+      ),
+      PlateSlot(
+        alphabet: PersianAlphabets.digits,
+        box: PlateBox(8, 74, 46, 44),
+        length: 2,
+        spacing: 4,
+      ),
+      PlateSlot(
+        alphabet: PersianAlphabets.digits,
+        box: PlateBox(76, 56, 170, 62),
+        length: 4,
+        spacing: 10,
+      ),
+    ],
+    labels: const [
+      PlateLabel(
+        text: 'گذر موقت',
+        box: PlateBox(78, 10, 166, 36),
+        glyphHeight: 28,
+      ),
+    ],
+    textGroups: const [
+      PlateTextGroup([0], key: 'zone'),
+      PlateTextGroup([1], key: 'year'),
+      PlateTextGroup([2], key: 'serial'),
+    ],
+  );
+
+  /// Electric buses: five digits on a plain yellow field.
+  static final PlateSpec electricBus = PlateSpec(
+    id: 'ir.electricBus',
+    country: IranCountry.iran,
+    canvasWidth: 360,
+    canvasHeight: 110,
+    textDirection: TextDirection.rtl,
+    slots: const [
+      PlateSlot(
+        alphabet: PersianAlphabets.digits,
+        box: PlateBox(49, 17, 262, 76),
+        length: 5,
+        spacing: _civilSpacing,
+      ),
+    ],
+    textGroups: const [
+      PlateTextGroup([0], key: 'serial'),
+    ],
+  );
+
   /// Every civil class shares [civil], whose colour follows its letter.
   static PlateSpec forUsage(IranUsage usage) => switch (usage) {
+    IranUsage.temporary => temporary,
+    IranUsage.freeZoneTransit => freeZoneTransit,
+    IranUsage.electricBus => electricBus,
     IranUsage.protocol => protocol,
     IranUsage.historic => historic,
     IranUsage.motorcycle => motorcycle,
@@ -254,8 +396,11 @@ abstract final class IranPlates {
   /// Every plate this package ships, in [IranUsage] order.
   static List<PlateSpec> get all => <PlateSpec>[
     civil,
+    temporary,
     protocol,
     historic,
     motorcycle,
+    freeZoneTransit,
+    electricBus,
   ];
 }

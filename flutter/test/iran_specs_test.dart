@@ -35,7 +35,6 @@ void main() {
       IranUsage.agricultural,
       IranUsage.government,
       IranUsage.disabled,
-      IranUsage.temporary,
       IranUsage.police,
       IranUsage.irgc,
       IranUsage.army,

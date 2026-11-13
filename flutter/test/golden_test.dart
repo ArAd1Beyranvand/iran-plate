@@ -19,6 +19,21 @@ void main() {
       IranUsage.motorcycle,
       ['123', '56789'],
     ),
+    'ir_temporary': (
+      IranPlates.temporary,
+      IranUsage.temporary,
+      ['12', 'گ', '345', '11', '96', '4'],
+    ),
+    'ir_free_zone_transit': (
+      IranPlates.freeZoneTransit,
+      IranUsage.freeZoneTransit,
+      ['5', '92', '1234'],
+    ),
+    'ir_electric_bus': (
+      IranPlates.electricBus,
+      IranUsage.electricBus,
+      ['12345'],
+    ),
   };
 
   for (final entry in cases.entries) {

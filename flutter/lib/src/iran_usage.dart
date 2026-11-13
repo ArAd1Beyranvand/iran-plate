@@ -99,8 +99,8 @@ enum IranUsage {
     description: 'Service (international organisations)',
   ),
 
-  /// Black on white, fixed `گ` — the plate a newly built car carries before it
-  /// is registered.
+  /// Black on white, fixed `گ` — temporary passage, for an imported car until
+  /// it is registered. The province square carries the expiry date.
   temporary(seriesLetter: 'گ', latin: 'G', description: 'Temporary passage'),
 
   /// White on brown, and a plate of a different shape entirely: no series
@@ -109,7 +109,17 @@ enum IranUsage {
 
   /// Black on white, and the other plate of a different shape: a three-digit
   /// provincial code over a five-digit serial, with no letter at all.
-  motorcycle(seriesLetter: null, latin: null, description: 'Motorcycles');
+  motorcycle(seriesLetter: null, latin: null, description: 'Motorcycles'),
+
+  /// Black on white, the small blank: temporary passage within one free zone.
+  freeZoneTransit(
+    seriesLetter: null,
+    latin: null,
+    description: 'Temporary passage within a free zone',
+  ),
+
+  /// Black on yellow, five digits and nothing else.
+  electricBus(seriesLetter: null, latin: null, description: 'Electric buses');
 
   const IranUsage({
     required this.seriesLetter,
@@ -119,7 +129,7 @@ enum IranUsage {
 
   /// The letter this class is fixed to, in the form the plate stores it, or
   /// null for a class whose letter is free ([private]) or which carries no
-  /// letter at all ([protocol], [historic], [motorcycle]).
+  /// letter at all.
   ///
   /// [disabled] is `ژ` here, the stored character; `♿︎` is the printed glyph
   /// (`PlateAlphabet.glyphs`).
