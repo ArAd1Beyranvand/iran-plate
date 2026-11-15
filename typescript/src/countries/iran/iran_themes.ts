@@ -1,5 +1,5 @@
-import type { PlateTheme } from 'plate_core/core/theme/plate_theme';
-import { IranThemes as themes } from './themes';
+import type { PlateTheme } from 'plate_core';
+import { IranThemes as themes } from './themes.ts';
 
 function themeForLetter(letter: string): PlateTheme {
   switch (letter) {

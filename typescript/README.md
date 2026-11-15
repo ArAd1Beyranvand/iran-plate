@@ -6,7 +6,7 @@ GO VEGAN 🌱
 
 From the mighty people of Iran to the enduring people of Iran to view examples:
 
-https://platexample.ir/#/discover/iran:typescript
+https://platexample.ir/plates/iran?language=typescript
 
 # iran_plate
 
@@ -16,27 +16,34 @@ Iran's licence plates for the plate_core library — country panels, the Persian
 
 | Language | Folder | Example |
 | --- | --- | --- |
-| Flutter / Dart | [`flutter/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/flutter) | [platexample](https://platexample.ir/#/discover/iran:flutter) |
-| Kotlin | [`kotlin/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/kotlin) | [platexample](https://platexample.ir/#/discover/iran:kotlin) |
-| Python | [`python/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/python) | [platexample](https://platexample.ir/#/discover/iran:python) |
-| TypeScript | [`typescript/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/typescript) | [platexample](https://platexample.ir/#/discover/iran:typescript) |
+| Flutter / Dart | [`flutter/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/flutter) | [platexample](https://platexample.ir/plates/iran) |
+| Kotlin | [`kotlin/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/kotlin) | [platexample](https://platexample.ir/plates/iran?language=kotlin) |
+| Python | [`python/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/python) | [platexample](https://platexample.ir/plates/iran?language=python) |
+| TypeScript | [`typescript/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/typescript) | [platexample](https://platexample.ir/plates/iran?language=typescript) |
 
 ## Quick start
 
 ### Install (TypeScript)
 
-Copy `typescript/src/countries/iran/` into `plate_core/typescript/src/countries/`.
-
-Then run the tests from `plate_core/typescript/`: `npm test`.
+```sh
+npm install plate_core iran_plate
+```
 
 ### Use
 
 ```ts
-import country from './countries/iran';
+import { parsePlate } from 'plate_core';
+import { renderPlateSvg } from 'plate_core/render';
+import country from 'iran_plate';
 
-const spec = country.specs.get('ir.civil');
-console.log(country.package);
+const type = country.types[0]!; // the common plate; `country.types` lists them all
+const plate = parsePlate(type.spec, textAsTyped, type);
+if (plate.isValid) save(plate.values);
+
+const svg = renderPlateSvg({ ...type, values: plate.values });
 ```
+
+See [plate_core](https://www.npmjs.com/package/plate_core) for the input field (`PlateInput`) and the rest of the API.
 
 ## Specs
 
