@@ -5,5 +5,5 @@ import plates.countries.CountryCode
 import plates.countries.LoadedCountry
 import plates.countries.loadCountry
 
-/** iran_plate, built on first use. */
-val country: LoadedCountry by lazy { loadCountry(json(), CountryCode(themes = mapOf("IranThemes.civil" to IranThemes::civil))) }
+/** Every plate type of iran_plate, with its specs, themes and validators; built on first use. */
+val Iran: LoadedCountry by lazy { loadCountry(json(), CountryCode(themes = mapOf("IranThemes.civil" to IranThemes::civil), validators = mapOf("IranTemporaryValidator" to ::IranTemporaryValidator))) }

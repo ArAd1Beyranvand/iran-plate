@@ -3,12 +3,12 @@ package plates.countries.iran
 
 import plates.core.theme.PlateTheme
 
-val IranThemes.blackOnWhite: PlateTheme get() = country.themes.getValue("IranThemes.blackOnWhite")
-val IranThemes.blackOnYellow: PlateTheme get() = country.themes.getValue("IranThemes.blackOnYellow")
-val IranThemes.whiteOnRed: PlateTheme get() = country.themes.getValue("IranThemes.whiteOnRed")
-val IranThemes.whiteOnGreen: PlateTheme get() = country.themes.getValue("IranThemes.whiteOnGreen")
-val IranThemes.blackOnTan: PlateTheme get() = country.themes.getValue("IranThemes.blackOnTan")
-val IranThemes.whiteOnForcesBlue: PlateTheme get() = country.themes.getValue("IranThemes.whiteOnForcesBlue")
-val IranThemes.blackOnCyan: PlateTheme get() = country.themes.getValue("IranThemes.blackOnCyan")
-val IranThemes.whiteOnBrown: PlateTheme get() = country.themes.getValue("IranThemes.whiteOnBrown")
-val IranThemes.motorcycle: PlateTheme get() = country.themes.getValue("IranThemes.motorcycle")
+val IranThemes.blackOnWhite: PlateTheme get() = Iran.themes.getValue("IranThemes.blackOnWhite")
+val IranThemes.blackOnYellow: PlateTheme get() = Iran.themes.getValue("IranThemes.blackOnYellow")
+val IranThemes.whiteOnRed: PlateTheme get() = Iran.themes.getValue("IranThemes.whiteOnRed")
+val IranThemes.whiteOnGreen: PlateTheme get() = Iran.themes.getValue("IranThemes.whiteOnGreen")
+val IranThemes.blackOnTan: PlateTheme get() = Iran.themes.getValue("IranThemes.blackOnTan")
+val IranThemes.whiteOnForcesBlue: PlateTheme get() = Iran.themes.getValue("IranThemes.whiteOnForcesBlue")
+val IranThemes.blackOnCyan: PlateTheme get() = Iran.themes.getValue("IranThemes.blackOnCyan")
+val IranThemes.whiteOnBrown: PlateTheme get() = Iran.themes.getValue("IranThemes.whiteOnBrown")
+val IranThemes.motorcycle: PlateTheme get() = Iran.themes.getValue("IranThemes.motorcycle")

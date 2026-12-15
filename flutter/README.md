@@ -6,7 +6,7 @@ GO VEGAN 🌱
 
 From the mighty people of Iran to the enduring people of Iran to view examples:
 
-https://platexample.ir/#/discover/iran:flutter
+https://platexample.ir/plates/iran
 
 # iran_plate
 
@@ -16,10 +16,10 @@ Iran's licence plates for the plate_core library — country panels, the Persian
 
 | Language | Folder | Example |
 | --- | --- | --- |
-| Flutter / Dart | [`flutter/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/flutter) | [platexample](https://platexample.ir/#/discover/iran:flutter) |
-| Kotlin | [`kotlin/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/kotlin) | [platexample](https://platexample.ir/#/discover/iran:kotlin) |
-| Python | [`python/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/python) | [platexample](https://platexample.ir/#/discover/iran:python) |
-| TypeScript | [`typescript/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/typescript) | [platexample](https://platexample.ir/#/discover/iran:typescript) |
+| Flutter / Dart | [`flutter/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/flutter) | [platexample](https://platexample.ir/plates/iran) |
+| Kotlin | [`kotlin/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/kotlin) | [platexample](https://platexample.ir/plates/iran?language=kotlin) |
+| Python | [`python/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/python) | [platexample](https://platexample.ir/plates/iran?language=python) |
+| TypeScript | [`typescript/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/typescript) | [platexample](https://platexample.ir/plates/iran?language=typescript) |
 
 ## Quick start
 

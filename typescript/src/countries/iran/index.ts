@@ -2,5 +2,6 @@
 import { loadCountry } from 'plate_core';
 import { data } from './data.ts';
 import { IranThemes } from './iran_themes.ts';
+import { IranTemporaryValidator } from './iran_validators.ts';
 
-export default loadCountry(data, { resolvers: { "IranThemes.civil": IranThemes.civil } });
+export default loadCountry(data, { resolvers: { "IranThemes.civil": IranThemes.civil }, validators: { IranTemporaryValidator } });

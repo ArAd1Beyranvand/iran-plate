@@ -6,7 +6,7 @@ GO VEGAN 🌱
 
 From the mighty people of Iran to the enduring people of Iran to view examples:
 
-https://platexample.ir/#/discover/iran:python
+https://platexample.ir/plates/iran?language=python
 
 # iran_plate
 
@@ -16,28 +16,34 @@ Iran's licence plates for the plate_core library — country panels, the Persian
 
 | Language | Folder | Example |
 | --- | --- | --- |
-| Flutter / Dart | [`flutter/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/flutter) | [platexample](https://platexample.ir/#/discover/iran:flutter) |
-| Kotlin | [`kotlin/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/kotlin) | [platexample](https://platexample.ir/#/discover/iran:kotlin) |
-| Python | [`python/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/python) | [platexample](https://platexample.ir/#/discover/iran:python) |
-| TypeScript | [`typescript/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/typescript) | [platexample](https://platexample.ir/#/discover/iran:typescript) |
+| Flutter / Dart | [`flutter/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/flutter) | [platexample](https://platexample.ir/plates/iran) |
+| Kotlin | [`kotlin/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/kotlin) | [platexample](https://platexample.ir/plates/iran?language=kotlin) |
+| Python | [`python/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/python) | [platexample](https://platexample.ir/plates/iran?language=python) |
+| TypeScript | [`typescript/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/typescript) | [platexample](https://platexample.ir/plates/iran?language=typescript) |
 
 ## Quick start
 
-### Install (Python)
+### Install
 
-Copy `python/plates/countries/iran/` into `plate_core/python/plates/countries/`.
-
-Then run the tests from `plate_core/python/`: `pytest`.
+```sh
+pip install plate_core iran_plate
+```
 
 ### Use
 
 ```python
-from plates.countries.iran.data import SPECS, THEMES
+from iran_plate import iran
+from plate_core import parse_plate, render_plate_svg
 
-spec = SPECS["ir.civil"]
-theme = THEMES["IranThemes.blackOnWhite"]
-print(spec.id)
+plate_type = iran.types[0]  # `ir.civil`; types lists every plate, the common one first
+plate = parse_plate(plate_type, "۱۲ ب ۳۴۵ IR ۱۱")
+plate.is_valid  # True
+plate.values    # ('12', 'ب', '345', '11')
+svg = render_plate_svg(plate_type, plate.values)
 ```
+
+Reading free text, serving the plate's images, Pydantic and Django are covered in the
+[plate_core README](https://github.com/ArAd1Beyranvand/plate-core/tree/main/python).
 
 ## Specs
 
@@ -62,9 +68,8 @@ The specs are the same in every language (they come from shared data).
 
 ## Change it
 
-- Pick a spec: use another key of `SPECS`.
-- Pick a theme: use another key of `THEMES`.
-- Validators: `VALIDATORS` maps the names none to classes.
+- Pick a type: another entry of `iran.types`, or a bare spec by id from `iran.specs`.
+- Pick a theme: `render_plate_svg(plate_type, theme=iran.themes[name])`.
 
 ## License
 

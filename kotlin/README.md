@@ -6,7 +6,7 @@ GO VEGAN 🌱
 
 From the mighty people of Iran to the enduring people of Iran to view examples:
 
-https://platexample.ir/#/discover/iran:kotlin
+https://platexample.ir/plates/iran?language=kotlin
 
 # iran_plate
 
@@ -16,27 +16,36 @@ Iran's licence plates for the plate_core library — country panels, the Persian
 
 | Language | Folder | Example |
 | --- | --- | --- |
-| Flutter / Dart | [`flutter/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/flutter) | [platexample](https://platexample.ir/#/discover/iran:flutter) |
-| Kotlin | [`kotlin/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/kotlin) | [platexample](https://platexample.ir/#/discover/iran:kotlin) |
-| Python | [`python/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/python) | [platexample](https://platexample.ir/#/discover/iran:python) |
-| TypeScript | [`typescript/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/typescript) | [platexample](https://platexample.ir/#/discover/iran:typescript) |
+| Flutter / Dart | [`flutter/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/flutter) | [platexample](https://platexample.ir/plates/iran) |
+| Kotlin | [`kotlin/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/kotlin) | [platexample](https://platexample.ir/plates/iran?language=kotlin) |
+| Python | [`python/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/python) | [platexample](https://platexample.ir/plates/iran?language=python) |
+| TypeScript | [`typescript/`](https://github.com/ArAd1Beyranvand/iran-plate/tree/main/typescript) | [platexample](https://platexample.ir/plates/iran?language=typescript) |
 
 ## Quick start
 
 ### Install (Kotlin)
 
-Copy `kotlin/src/commonMain/kotlin/plates/countries/iran/` into `plate_core/kotlin/src/commonMain/kotlin/plates/countries/`.
+```kotlin
+dependencies {
+    implementation("io.github.arad1beyranvand:iran_plate:0.6.1")  // brings plate_core with it
+}
+```
 
-Then run the tests from `plate_core/kotlin/`: `./gradlew jvmTest`.
+JVM 11+, JS and Wasm. The vector tests run from `plate_core/kotlin` (`./gradlew jvmTest`) with this repository checked out beside it.
 
 ### Use
 
 ```kotlin
-import plates.countries.iran.country
+import plates.core.input.parsePlate
+import plates.countries.iran.Iran
+import plates.ui.renderPlateSvg
 
-val spec = country.specs["ir.civil"]
-println(country.pkg)
+val type = Iran.types.first()            // the common plate; `types` lists them all
+val svg = renderPlateSvg(type)             // its sample plate, as a standalone <svg>
+val plate = parsePlate(type, "…")          // plate.isValid, plate.values, plate.reason
 ```
+
+Reading, drawing, Compose and serialization are covered in the plate_core Kotlin README.
 
 ## Specs
 
@@ -61,9 +70,9 @@ The specs are the same in every language (they come from shared data).
 
 ## Change it
 
-- Specs: `country.specs`, by id.
-- Themes: `country.themes`.
-- Validators: `country.validators` (none).
+- Specs: `Iran.specs`, by id.
+- Themes: `Iran.themes`.
+- Validators: `Iran.validators` (none).
 
 ## License
 

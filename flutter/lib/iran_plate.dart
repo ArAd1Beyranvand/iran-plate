@@ -27,4 +27,6 @@ export 'src/persian_alphabets.dart';
 
 export 'src/iran_plates.dart';
 
+export 'src/iran_validators.dart';
+
 export 'src/iran_regions.dart' show IranRegion, IranRegions;

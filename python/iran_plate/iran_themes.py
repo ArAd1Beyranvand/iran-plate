@@ -1,7 +1,6 @@
-"""Port of iran_plate/lib/src/iran_themes.dart (the `[D4-code]` resolver). Hand-ported; codegen never overwrites this file."""
 from __future__ import annotations
 
-from plates.core.theme.plate_theme import PlateTheme
+from plate_core import PlateTheme
 
 _BLACK = 0xFF1D1D1B
 _WHITE = 0xFFFFFFFF
