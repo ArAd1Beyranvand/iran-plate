@@ -75,3 +75,17 @@ The specs are the same in every language (they come from shared data).
 ## License
 
 See [LICENSE](https://github.com/ArAd1Beyranvand/iran-plate/blob/main/LICENSE).
+
+<!-- local:start -->
+
+<div dir="rtl" lang="fa">
+
+## پلاک خودرو ایران
+
+در این صفحه همه‌ی انواع پلاک را با ساختار، کد مناطق و یک نمونه‌ی زنده می‌بینید: شماره را تایپ کنید تا پلاک همان لحظه کشیده و بررسی شود. تعداد انواع پلاک: 6. نمونه: 12 ب 345 11 فیلد ورودی پلاک (ویجت ورود شماره‌ی پلاک) به‌صورت کتابخانه برای Flutter، TypeScript، Kotlin و Python در دسترس است.
+
+[نمونه‌ی زنده](https://platexample.ir/plates/iran/typescript)
+
+</div>
+
+<!-- local:end -->
